@@ -1,0 +1,163 @@
+# GiziIQ Configuration File
+# Settings for MBG (Makan Bergizi Gratis) Program Implementation
+
+# Program Information
+program:
+  name: "Makan Bergizi Gratis (MBG)"
+  president: "Presiden Prabowo Subianto"
+  budget_triliun: 339
+  total_beneficiaries: 82_000_000
+  num_sppg: 5000
+  year: 2024
+
+# SPPG (Satuan Pelayanan Pemenuhan Gizi) Settings
+sppg:
+  # Budget per portion (in Rupiah)
+  budget_per_portion:
+    paud_tk: 8000
+    sd_1_3: 8000
+    sd_4_6: 10000
+    smp: 10000
+    sma: 10000
+    ibu_hamil: 10000
+    ibu_menyusui: 10000
+  
+  # Meal planning: target percentage of daily AKG for lunch/main meal
+  meal_target_percent: 0.35  # 35% of daily AKG
+
+# TKPI Database Settings
+tkpi:
+  version: 2017
+  source: "Kemenkes RI - Direktorat Gizi"
+  embedded: true  # Embedded directly in code, not external
+
+# AKG (Angka Kecukupan Gizi) Standards
+akg:
+  source: "Permenkes No. 28/2019"
+  reference_date: 2019
+
+# Menu Generation Settings
+menu_generation:
+  # Constraint-based optimization parameters
+  max_iterations: 1000
+  min_compliance_score: 0.75  # 75% compliance threshold
+  
+  # Food group requirements
+  required_groups:
+    - carbohydrate
+    - protein  # Either animal OR plant
+    - vegetable
+    - fruit
+  
+  # Variety constraint: don't repeat menu within N days
+  variety_days: 3
+
+# Adaptive Learning Settings
+adaptive_learning:
+  enabled: true
+  data_directory: "./adaptive_data"
+  min_history_for_recommendation: 2  # Minimum uses before recommending ingredient
+  success_threshold: 75  # Compliance score >= 75% is "success"
+
+# Pregnancy & Lactation
+pregnancy_lactation:
+  baseline_energy_female: 2000  # kcal/day for adult women
+  baseline_protein_female: 43   # g/day for adult women
+  
+  trimester_adjustments:
+    trimester_1:
+      energy_add: 100   # kcal
+      protein_add: 17   # g
+    trimester_2:
+      energy_add: 300   # kcal
+      protein_add: 17   # g
+    trimester_3:
+      energy_add: 450   # kcal
+      protein_add: 17   # g
+  
+  lactation_adjustments:
+    "0_6_months":
+      energy_add: 500   # kcal
+      protein_add: 25   # g
+    "7_12_months":
+      energy_add: 400   # kcal
+      protein_add: 20   # g
+    "12plus_months":
+      energy_add: 300   # kcal
+      protein_add: 15   # g
+
+# DAPODIK Integration
+dapodik:
+  api_url: "https://api-sekolah-indonesia.vercel.app/sekolah"
+  timeout_seconds: 10
+  fallback_to_mock: true  # Use mock data if API unavailable
+  
+# Procurement & Costing
+procurement:
+  # Food price reference (Rp per kg, updated 2024)
+  # Note: These are typical market prices in Indonesia
+  # Production system should sync with current market data
+  price_reference_date: "2024-Q1"
+  prices_per_kg:
+    # Carbohydrates
+    nasi_putih: 7000
+    nasi_merah: 12000
+    jagung_rebus: 5000
+    roti_putih: 18000
+    singkong_rebus: 3000
+    ubi_jalar_rebus: 4000
+    
+    # Protein Animal
+    telur_ayam: 28000
+    ayam_dada: 45000
+    ikan_lele: 32000
+    ikan_nila: 35000
+    daging_sapi: 75000
+    susu_sapi_full: 12000
+    
+    # Protein Plant
+    tempe: 10000
+    tahu: 8000
+    
+    # Vegetables
+    bayam_rebus: 5000
+    kangkung_rebus: 4000
+    brokoli_rebus: 7000
+    wortel_rebus: 3000
+    buncis_rebus: 5500
+    labu_kuning_rebus: 4000
+    kubis_rebus: 3500
+    tomat_segar: 4000
+    kacang_panjang_rebus: 6000
+    
+    # Fruits
+    pisang: 4000
+    pepaya: 3000
+    jeruk: 5000
+    mangga: 4000
+    semangka: 2000
+    apel: 8000
+
+# Reporting Settings
+reporting:
+  # BGN (Besaran Gizi Nasional) report template
+  include_compliance_score: true
+  include_budget_breakdown: true
+  include_recommendations: true
+  format_default: "html"  # Default output format
+
+# Logging & Debug
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "./logs/giziiq.log"
+
+# API Settings (for future extensions)
+api:
+  host: "0.0.0.0"
+  port: 8000
+  debug: false
+
+# Deployment
+deployment:
+  environment: "production"  # development, staging, production
+  data_persistence: "json"   # json, sqlite, postgresql

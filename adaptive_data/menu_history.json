@@ -1,0 +1,98 @@
+[
+  {
+    "timestamp": "2026-04-27T05:37:50.328703",
+    "kelompok_umur": "sd_4_6",
+    "ingredients": [
+      {
+        "bahan_id": "nasi_putih",
+        "gram": 200
+      },
+      {
+        "bahan_id": "ayam_dada",
+        "gram": 100
+      },
+      {
+        "bahan_id": "bayam_rebus",
+        "gram": 100
+      },
+      {
+        "bahan_id": "pisang",
+        "gram": 100
+      }
+    ],
+    "compliance_score": 82,
+    "nutrition_totals": {
+      "energy": 620,
+      "protein": 30,
+      "fat": 15,
+      "carbs": 90,
+      "vitC": 35,
+      "calcium": 150
+    },
+    "success": true
+  },
+  {
+    "timestamp": "2026-04-27T05:37:50.329383",
+    "kelompok_umur": "sd_4_6",
+    "ingredients": [
+      {
+        "bahan_id": "nasi_merah",
+        "gram": 200
+      },
+      {
+        "bahan_id": "telur_ayam",
+        "gram": 100
+      },
+      {
+        "bahan_id": "wortel_rebus",
+        "gram": 100
+      },
+      {
+        "bahan_id": "mangga",
+        "gram": 100
+      }
+    ],
+    "compliance_score": 88,
+    "nutrition_totals": {
+      "energy": 680,
+      "protein": 30,
+      "fat": 15,
+      "carbs": 90,
+      "vitC": 35,
+      "calcium": 150
+    },
+    "success": true
+  },
+  {
+    "timestamp": "2026-04-27T05:37:50.331243",
+    "kelompok_umur": "smp",
+    "ingredients": [
+      {
+        "bahan_id": "nasi_putih",
+        "gram": 250
+      },
+      {
+        "bahan_id": "ikan_lele",
+        "gram": 120
+      },
+      {
+        "bahan_id": "kangkung_rebus",
+        "gram": 120
+      },
+      {
+        "bahan_id": "jeruk",
+        "gram": 100
+      }
+    ],
+    "compliance_score": 85,
+    "nutrition_totals": {
+      "energy": 650,
+      "protein": 30,
+      "fat": 15,
+      "carbs": 90,
+      "vitC": 35,
+      "calcium": 150
+    },
+    "success": true
+  }
+]

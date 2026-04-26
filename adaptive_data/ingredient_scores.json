@@ -1,0 +1,54 @@
+{
+  "sd_4_6_ingredients": {
+    "nasi_putih": {
+      "total_score": 82,
+      "count": 1
+    },
+    "ayam_dada": {
+      "total_score": 82,
+      "count": 1
+    },
+    "bayam_rebus": {
+      "total_score": 82,
+      "count": 1
+    },
+    "pisang": {
+      "total_score": 82,
+      "count": 1
+    },
+    "nasi_merah": {
+      "total_score": 88,
+      "count": 1
+    },
+    "telur_ayam": {
+      "total_score": 88,
+      "count": 1
+    },
+    "wortel_rebus": {
+      "total_score": 88,
+      "count": 1
+    },
+    "mangga": {
+      "total_score": 88,
+      "count": 1
+    }
+  },
+  "smp_ingredients": {
+    "nasi_putih": {
+      "total_score": 85,
+      "count": 1
+    },
+    "ikan_lele": {
+      "total_score": 85,
+      "count": 1
+    },
+    "kangkung_rebus": {
+      "total_score": 85,
+      "count": 1
+    },
+    "jeruk": {
+      "total_score": 85,
+      "count": 1
+    }
+  }
+}
