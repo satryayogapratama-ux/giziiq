@@ -18,10 +18,13 @@ class AKGStandards:
             "protein": 23,       # g/day
             "fat": 35,           # g/day (estimated)
             "carbs": 200,        # g/day (estimated)
+            "sodium": 650,       # mg/day
             "fiber": 13,         # g/day
             "vitC": 40,          # mg/day
             "calcium": 500,      # mg/day
             "target_lunch_percent": 0.35,  # 35% of daily AKG
+            "target_lunch_sodium": 225,    # mg (35% of daily)
+            "target_lunch_fiber": 2.5,     # g (35% of daily approx)
             "budget_per_porsi": 8000,      # Rp
         },
         "sd_1_3": {
@@ -30,10 +33,13 @@ class AKGStandards:
             "protein": 25,
             "fat": 40,           # estimated
             "carbs": 215,        # estimated
-            "fiber": 14,
+            "sodium": 900,       # mg/day
+            "fiber": 14,         # g/day
             "vitC": 45,
             "calcium": 600,
             "target_lunch_percent": 0.35,
+            "target_lunch_sodium": 300,    # mg
+            "target_lunch_fiber": 3.0,     # g
             "budget_per_porsi": 8000,
         },
         "sd_4_6": {
@@ -42,10 +48,13 @@ class AKGStandards:
             "protein": 40,
             "fat": 50,           # estimated
             "carbs": 270,        # estimated
-            "fiber": 16,
+            "sodium": 1200,      # mg/day
+            "fiber": 16,         # g/day
             "vitC": 50,
             "calcium": 700,
             "target_lunch_percent": 0.35,
+            "target_lunch_sodium": 405,    # mg
+            "target_lunch_fiber": 2.4,     # g
             "budget_per_porsi": 10000,
         },
         "smp": {
@@ -54,10 +63,13 @@ class AKGStandards:
             "protein": 50,
             "fat": 58,           # estimated
             "carbs": 300,        # estimated
-            "fiber": 18,
+            "sodium": 1300,      # mg/day
+            "fiber": 18,         # g/day
             "vitC": 60,
             "calcium": 1000,
             "target_lunch_percent": 0.35,
+            "target_lunch_sodium": 450,    # mg
+            "target_lunch_fiber": 3.9,     # g
             "budget_per_porsi": 10000,
         },
         "sma": {
@@ -66,10 +78,13 @@ class AKGStandards:
             "protein": 55,
             "fat": 65,           # estimated
             "carbs": 340,        # estimated
-            "fiber": 20,
+            "sodium": 1400,      # mg/day
+            "fiber": 20,         # g/day
             "vitC": 75,
             "calcium": 1100,
             "target_lunch_percent": 0.35,
+            "target_lunch_sodium": 495,    # mg
+            "target_lunch_fiber": 3.9,     # g
             "budget_per_porsi": 10000,
         },
         "ibu_hamil": {
@@ -78,10 +93,13 @@ class AKGStandards:
             "protein": 60,       # Normal + 17g (assumed normal 43g)
             "fat": 60,           # estimated
             "carbs": 320,        # estimated
-            "fiber": 18,
+            "sodium": 1400,      # mg/day
+            "fiber": 18,         # g/day (no additional fiber in pregnancy)
             "vitC": 85,
             "calcium": 1200,
             "target_lunch_percent": 0.35,
+            "target_lunch_sodium": 495,    # mg
+            "target_lunch_fiber": 0,       # g (not tracked for pregnancy)
             "budget_per_porsi": 10000,
         },
         "ibu_menyusui": {
@@ -90,10 +108,28 @@ class AKGStandards:
             "protein": 68,       # Normal + 25g (assumed normal 43g)
             "fat": 70,           # estimated
             "carbs": 350,        # estimated
-            "fiber": 20,
+            "sodium": 1400,      # mg/day
+            "fiber": 20,         # g/day (no additional fiber during lactation)
             "vitC": 95,
             "calcium": 1200,
             "target_lunch_percent": 0.35,
+            "target_lunch_sodium": 495,    # mg
+            "target_lunch_fiber": 0,       # g (not tracked for lactation)
+            "budget_per_porsi": 10000,
+        },
+        "tendik": {
+            "age_range": "Tenaga Pendidik/Guru",
+            "energy": 2100,      # Standard adult
+            "protein": 56,       # g/day
+            "fat": 60,           # estimated
+            "carbs": 270,        # estimated
+            "sodium": 1300,      # mg/day
+            "fiber": 18,         # g/day
+            "vitC": 60,
+            "calcium": 1000,
+            "target_lunch_percent": 0.30,  # 30% of daily AKG for lunch
+            "target_lunch_sodium": 450,    # mg
+            "target_lunch_fiber": 3.9,     # g
             "budget_per_porsi": 10000,
         },
     }
@@ -131,6 +167,8 @@ class AKGStandards:
             "fat_max": round(standard["fat"] * percent, 1),
             "carbs_min": round(standard["carbs"] * 0.30, 1),
             "carbs_max": round(standard["carbs"] * percent, 1),
+            "sodium_target": standard.get("target_lunch_sodium", round(standard["sodium"] * percent, 1)),
+            "fiber_target": standard.get("target_lunch_fiber", round(standard["fiber"] * percent, 1)),
             "vitC_min": round(standard["vitC"] * 0.30, 1),
             "vitC_max": round(standard["vitC"] * percent, 1),
             "calcium_min": round(standard["calcium"] * 0.30, 1),

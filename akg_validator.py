@@ -40,7 +40,7 @@ class AKGValidator:
         target = self.akg.get_target_lunch(kelompok_umur)
         standard = self.akg.get_standard(kelompok_umur)
         
-        # Validate each nutrient
+        # Validate each nutrient (now includes sodium and fiber)
         nutrients = ["energy", "protein", "fat", "carbs", "vitC", "calcium"]
         
         compliance_details = {}
@@ -72,8 +72,36 @@ class AKGValidator:
                 "status": status
             }
         
-        # Calculate compliance score
-        score = round((compliance_count / len(nutrients)) * 100, 1)
+        # Validate sodium
+        sodium_actual = totals.get("sodium", 0)
+        sodium_target = target.get("sodium_target", 0)
+        if sodium_target > 0:
+            sodium_status = "MEMENUHI" if sodium_actual <= sodium_target * 1.2 else "LEBIH"
+            if sodium_actual <= sodium_target * 1.2:
+                compliance_count += 1
+            compliance_details["sodium"] = {
+                "actual": round(sodium_actual, 1),
+                "target": round(sodium_target, 1),
+                "status": sodium_status
+            }
+            nutrients = nutrients + ["sodium"]
+        
+        # Validate fiber
+        fiber_actual = totals.get("fiber", 0)
+        fiber_target = target.get("fiber_target", 0)
+        if fiber_target > 0:
+            fiber_status = "MEMENUHI" if fiber_actual >= fiber_target * 0.8 else "KURANG"
+            if fiber_actual >= fiber_target * 0.8:
+                compliance_count += 1
+            compliance_details["fiber"] = {
+                "actual": round(fiber_actual, 1),
+                "target": round(fiber_target, 1),
+                "status": fiber_status
+            }
+            nutrients = nutrients + ["fiber"]
+        
+        # Calculate compliance score (now based on more nutrients)
+        score = round((compliance_count / len(nutrients)) * 100, 1) if len(nutrients) > 0 else 0
         
         # Generate recommendations
         recommendations = self._generate_recommendations(compliance_details)
@@ -98,7 +126,7 @@ class AKGValidator:
         
         Input:
             - kelompok_umur: age group ID
-            - nutrition_dict: {energy, protein, fat, carbs, vitC, calcium, ...}
+            - nutrition_dict: {energy, protein, fat, carbs, sodium, fiber, vitC, calcium, ...}
         
         Output: compliance report
         """
@@ -135,7 +163,35 @@ class AKGValidator:
                 "status": status
             }
         
-        score = round((compliance_count / len(nutrients)) * 100, 1)
+        # Validate sodium
+        sodium_actual = nutrition_dict.get("sodium", 0)
+        sodium_target = target.get("sodium_target", 0)
+        if sodium_target > 0:
+            sodium_status = "MEMENUHI" if sodium_actual <= sodium_target * 1.2 else "LEBIH"
+            if sodium_actual <= sodium_target * 1.2:
+                compliance_count += 1
+            compliance_details["sodium"] = {
+                "actual": round(sodium_actual, 1),
+                "target": round(sodium_target, 1),
+                "status": sodium_status
+            }
+            nutrients = nutrients + ["sodium"]
+        
+        # Validate fiber
+        fiber_actual = nutrition_dict.get("fiber", 0)
+        fiber_target = target.get("fiber_target", 0)
+        if fiber_target > 0:
+            fiber_status = "MEMENUHI" if fiber_actual >= fiber_target * 0.8 else "KURANG"
+            if fiber_actual >= fiber_target * 0.8:
+                compliance_count += 1
+            compliance_details["fiber"] = {
+                "actual": round(fiber_actual, 1),
+                "target": round(fiber_target, 1),
+                "status": fiber_status
+            }
+            nutrients = nutrients + ["fiber"]
+        
+        score = round((compliance_count / len(nutrients)) * 100, 1) if len(nutrients) > 0 else 0
         recommendations = self._generate_recommendations(compliance_details)
         
         return {

@@ -42,12 +42,23 @@ FALLBACK_PRICES = {
     "ikan_bandeng": 30000,
     "ikan_tongkol": 25000,
     "telur_ayam": 28000,
+    # Protein hewani tambahan (dari data MBG Blitar)
+    "telur_bebek": 35000,
+    "telur_puyuh": 40000,
+    "telur_asin_bebek": 35000,
+    "udang": 60000,
+    "cumi_cumi": 65000,
+    "daging_sapi_slice": 130000,
 
     # Protein nabati
     "tempe": 12000,
     "tahu": 10000,
     "kacang_hijau": 18000,
     "kacang_kedelai": 14000,
+    # Protein nabati tambahan (dari data MBG Blitar)
+    "edamame": 25000,
+    "kacang_merah": 20000,
+    "kacang_polong": 18000,
 
     # Sayuran
     "kangkung": 8000,

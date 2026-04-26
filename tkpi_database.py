@@ -19,6 +19,7 @@ class TKPIDatabase:
             "protein": 3.0,     # g
             "fat": 0.3,         # g
             "carbs": 40.6,      # g
+            "sodium": 1,        # mg
             "fiber": 0.3,       # g
             "vitC": 0,          # mg
             "calcium": 6,       # mg
@@ -31,6 +32,7 @@ class TKPIDatabase:
             "protein": 2.6,
             "fat": 0.6,
             "carbs": 43.0,
+            "sodium": 1,        # mg
             "fiber": 1.0,
             "vitC": 0,
             "calcium": 8,
@@ -43,6 +45,7 @@ class TKPIDatabase:
             "protein": 4.0,
             "fat": 1.0,
             "carbs": 27.0,
+            "sodium": 10,       # mg
             "fiber": 2.0,
             "vitC": 6.0,
             "calcium": 4,
@@ -55,6 +58,7 @@ class TKPIDatabase:
             "protein": 8.0,
             "fat": 3.0,
             "carbs": 49.0,
+            "sodium": 550,      # mg
             "fiber": 1.5,
             "vitC": 0,
             "calcium": 150,
@@ -67,6 +71,7 @@ class TKPIDatabase:
             "protein": 1.2,
             "fat": 0.3,
             "carbs": 13.5,
+            "sodium": 10,       # mg
             "fiber": 1.0,
             "vitC": 15.0,
             "calcium": 20,
@@ -79,6 +84,7 @@ class TKPIDatabase:
             "protein": 0.6,
             "fat": 0.1,
             "carbs": 11.5,
+            "sodium": 45,       # mg
             "fiber": 1.6,
             "vitC": 12.0,
             "calcium": 17,
@@ -93,6 +99,7 @@ class TKPIDatabase:
             "protein": 12.4,
             "fat": 10.8,
             "carbs": 0.7,
+            "sodium": 142,      # mg
             "fiber": 0,
             "vitC": 0,
             "calcium": 50,
@@ -105,6 +112,7 @@ class TKPIDatabase:
             "protein": 31.6,
             "fat": 3.6,
             "carbs": 0,
+            "sodium": 82,       # mg
             "fiber": 0,
             "vitC": 0,
             "calcium": 15,
@@ -117,6 +125,7 @@ class TKPIDatabase:
             "protein": 18.5,
             "fat": 1.0,
             "carbs": 0,
+            "sodium": 80,       # mg
             "fiber": 0,
             "vitC": 0,
             "calcium": 100,
@@ -129,6 +138,7 @@ class TKPIDatabase:
             "protein": 19.0,
             "fat": 0.8,
             "carbs": 0,
+            "sodium": 85,       # mg
             "fiber": 0,
             "vitC": 0,
             "calcium": 105,
@@ -141,6 +151,7 @@ class TKPIDatabase:
             "protein": 26.0,
             "fat": 15.5,
             "carbs": 0,
+            "sodium": 65,       # mg
             "fiber": 0,
             "vitC": 0,
             "calcium": 20,
@@ -153,12 +164,105 @@ class TKPIDatabase:
             "protein": 3.2,
             "fat": 3.3,
             "carbs": 4.8,
+            "sodium": 50,       # mg
             "fiber": 0,
             "vitC": 1.0,
             "calcium": 113,
             "price_per_kg": 12000,
             "category": "dairy",
             "local_name": "Susu Sapi Full Cream"
+        },
+        # NEW ANIMAL PROTEIN
+        "telur_bebek": {
+            "energy": 189,
+            "protein": 13.1,
+            "fat": 14.3,
+            "carbs": 0.8,
+            "sodium": 3,        # mg
+            "fiber": 0,
+            "vitC": 0,
+            "calcium": 70,
+            "price_per_kg": 35000,
+            "category": "protein_animal",
+            "local_name": "Telur Bebek"
+        },
+        "telur_puyuh": {
+            "energy": 158,
+            "protein": 13.1,
+            "fat": 11.1,
+            "carbs": 0.4,
+            "sodium": 141,      # mg
+            "fiber": 0,
+            "vitC": 0,
+            "calcium": 60,
+            "price_per_kg": 40000,
+            "category": "protein_animal",
+            "local_name": "Telur Puyuh"
+        },
+        "telur_asin_bebek": {
+            "energy": 195,
+            "protein": 13.0,
+            "fat": 13.6,
+            "carbs": 4.4,
+            "sodium": 1848,     # mg (very high salt)
+            "fiber": 0,
+            "vitC": 0,
+            "calcium": 80,
+            "price_per_kg": 35000,
+            "category": "protein_animal",
+            "local_name": "Telur Asin (Bebek)"
+        },
+        "udang": {
+            "energy": 91,
+            "protein": 18.8,
+            "fat": 0.9,
+            "carbs": 1.8,
+            "sodium": 189,      # mg
+            "fiber": 0,
+            "vitC": 0,
+            "calcium": 100,
+            "price_per_kg": 60000,
+            "category": "protein_animal",
+            "local_name": "Udang"
+        },
+        "cumi_cumi": {
+            "energy": 92,
+            "protein": 17.9,
+            "fat": 1.6,
+            "carbs": 1.5,
+            "sodium": 260,      # mg
+            "fiber": 0,
+            "vitC": 0,
+            "calcium": 80,
+            "price_per_kg": 65000,
+            "category": "protein_animal",
+            "local_name": "Cumi-cumi"
+        },
+        "ikan_bandeng": {
+            "energy": 129,
+            "protein": 20.0,
+            "fat": 4.8,
+            "carbs": 0,
+            "sodium": 60,       # mg
+            "fiber": 0,
+            "vitC": 0,
+            "calcium": 120,
+            "price_per_kg": 32000,
+            "category": "protein_animal",
+            "local_name": "Ikan Bandeng"
+        },
+        "daging_sapi_slice": {
+            "energy": 201,
+            "protein": 18.8,
+            "fat": 14.0,
+            "carbs": 0,
+            "sodium": 65,       # mg
+            "fiber": 0,
+            "vitC": 0,
+            "calcium": 15,
+            "price_per_kg": 75000,
+            "category": "protein_animal",
+            "local_name": "Daging Sapi (Slice)"
         },
         
         # PROTEIN NABATI (Plant Protein)
@@ -167,7 +271,8 @@ class TKPIDatabase:
             "protein": 14.0,
             "fat": 7.7,
             "carbs": 9.4,
-            "fiber": 1.5,
+            "sodium": 9,        # mg
+            "fiber": 2.7,
             "vitC": 0,
             "calcium": 155,
             "price_per_kg": 10000,
@@ -179,7 +284,8 @@ class TKPIDatabase:
             "protein": 8.0,
             "fat": 4.7,
             "carbs": 1.9,
-            "fiber": 0.5,
+            "sodium": 9,        # mg
+            "fiber": 0.2,
             "vitC": 0,
             "calcium": 350,
             "price_per_kg": 8000,
@@ -191,12 +297,53 @@ class TKPIDatabase:
             "protein": 2.1,
             "fat": 0.4,
             "carbs": 7.0,
+            "sodium": 5,        # mg
             "fiber": 1.6,
             "vitC": 8.0,
             "calcium": 40,
             "price_per_kg": 6000,
             "category": "vegetable",
             "local_name": "Kacang Panjang Rebus"
+        },
+        # NEW PLANT PROTEIN
+        "edamame": {
+            "energy": 121,
+            "protein": 11.9,
+            "fat": 5.2,
+            "carbs": 8.9,
+            "sodium": 6,        # mg
+            "fiber": 5.2,
+            "vitC": 6.0,
+            "calcium": 62,
+            "price_per_kg": 25000,
+            "category": "protein_plant",
+            "local_name": "Edamame"
+        },
+        "kacang_merah": {
+            "energy": 336,
+            "protein": 23.1,
+            "fat": 1.7,
+            "carbs": 59.5,
+            "sodium": 8,        # mg
+            "fiber": 11.4,
+            "vitC": 2.0,
+            "calcium": 138,
+            "price_per_kg": 20000,
+            "category": "protein_plant",
+            "local_name": "Kacang Merah"
+        },
+        "kacang_polong": {
+            "energy": 81,
+            "protein": 5.4,
+            "fat": 0.4,
+            "carbs": 14.5,
+            "sodium": 5,        # mg
+            "fiber": 5.7,
+            "vitC": 40.0,
+            "calcium": 25,
+            "price_per_kg": 18000,
+            "category": "protein_plant",
+            "local_name": "Kacang Polong"
         },
         
         # SAYURAN (Vegetables)
@@ -205,7 +352,8 @@ class TKPIDatabase:
             "protein": 3.5,
             "fat": 0.5,
             "carbs": 6.5,
-            "fiber": 2.0,
+            "sodium": 58,       # mg
+            "fiber": 0.8,
             "vitC": 23.0,
             "calcium": 145,
             "price_per_kg": 5000,
@@ -217,7 +365,8 @@ class TKPIDatabase:
             "protein": 3.0,
             "fat": 0.3,
             "carbs": 5.5,
-            "fiber": 1.1,
+            "sodium": 113,      # mg
+            "fiber": 1.5,
             "vitC": 41.0,
             "calcium": 73,
             "price_per_kg": 4000,
@@ -229,7 +378,8 @@ class TKPIDatabase:
             "protein": 2.8,
             "fat": 0.4,
             "carbs": 6.6,
-            "fiber": 2.4,
+            "sodium": 33,       # mg
+            "fiber": 2.6,
             "vitC": 89.0,
             "calcium": 47,
             "price_per_kg": 7000,
@@ -241,7 +391,8 @@ class TKPIDatabase:
             "protein": 0.9,
             "fat": 0.2,
             "carbs": 9.6,
-            "fiber": 2.8,
+            "sodium": 78,       # mg
+            "fiber": 2.9,
             "vitC": 3.6,
             "calcium": 33,
             "price_per_kg": 3000,
@@ -253,6 +404,7 @@ class TKPIDatabase:
             "protein": 2.0,
             "fat": 0.2,
             "carbs": 7.0,
+            "sodium": 5,        # mg
             "fiber": 1.6,
             "vitC": 12.0,
             "calcium": 37,
@@ -265,6 +417,7 @@ class TKPIDatabase:
             "protein": 1.0,
             "fat": 0.1,
             "carbs": 6.5,
+            "sodium": 8,        # mg
             "fiber": 0.6,
             "vitC": 9.0,
             "calcium": 21,
@@ -277,6 +430,7 @@ class TKPIDatabase:
             "protein": 1.3,
             "fat": 0.1,
             "carbs": 5.8,
+            "sodium": 21,       # mg
             "fiber": 1.0,
             "vitC": 36.6,
             "calcium": 40,
@@ -289,6 +443,7 @@ class TKPIDatabase:
             "protein": 0.9,
             "fat": 0.2,
             "carbs": 3.9,
+            "sodium": 5,        # mg
             "fiber": 1.2,
             "vitC": 13.7,
             "calcium": 12,
@@ -303,7 +458,8 @@ class TKPIDatabase:
             "protein": 1.2,
             "fat": 0.2,
             "carbs": 25.8,
-            "fiber": 2.6,
+            "sodium": 1,        # mg
+            "fiber": 0.7,
             "vitC": 8.7,
             "calcium": 5,
             "price_per_kg": 4000,
@@ -315,6 +471,7 @@ class TKPIDatabase:
             "protein": 0.5,
             "fat": 0.3,
             "carbs": 10.8,
+            "sodium": 8,        # mg
             "fiber": 1.7,
             "vitC": 61.8,
             "calcium": 20,
@@ -327,6 +484,7 @@ class TKPIDatabase:
             "protein": 0.7,
             "fat": 0.3,
             "carbs": 11.8,
+            "sodium": 2,        # mg
             "fiber": 0.6,
             "vitC": 53.2,
             "calcium": 40,
@@ -339,6 +497,7 @@ class TKPIDatabase:
             "protein": 0.6,
             "fat": 0.3,
             "carbs": 15.0,
+            "sodium": 4,        # mg
             "fiber": 1.6,
             "vitC": 27.7,
             "calcium": 11,
@@ -351,6 +510,7 @@ class TKPIDatabase:
             "protein": 0.6,
             "fat": 0.2,
             "carbs": 7.6,
+            "sodium": 1,        # mg
             "fiber": 0.4,
             "vitC": 8.1,
             "calcium": 7,
@@ -363,6 +523,7 @@ class TKPIDatabase:
             "protein": 0.3,
             "fat": 0.2,
             "carbs": 13.8,
+            "sodium": 1,        # mg
             "fiber": 2.4,
             "vitC": 4.6,
             "calcium": 6,
@@ -407,7 +568,8 @@ class TKPIDatabase:
             "protein": round(food["protein"] * scale, 1),
             "fat": round(food["fat"] * scale, 1),
             "carbs": round(food["carbs"] * scale, 1),
-            "fiber": round(food["fiber"] * scale, 1),
+            "sodium": round(food.get("sodium", 0) * scale, 1),
+            "fiber": round(food.get("fiber", 0) * scale, 1),
             "vitC": round(food["vitC"] * scale, 1),
             "calcium": round(food["calcium"] * scale, 1),
             "price": round(food["price_per_kg"] * scale / 1000, 0)

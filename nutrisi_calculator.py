@@ -27,13 +27,14 @@ class NutrisiCalculator:
             {"bahan_id": "bayam_rebus", "gram": 80},
         ]
         
-        Output: dict with total nutrition values
+        Output: dict with total nutrition values including sodium and fiber
         """
         totals = {
             "energy": 0,
             "protein": 0,
             "fat": 0,
             "carbs": 0,
+            "sodium": 0,
             "fiber": 0,
             "vitC": 0,
             "calcium": 0,
@@ -86,7 +87,11 @@ class NutrisiCalculator:
             },
             "actual": {k: totals.get(k, 0) for k in nutrients},
             "compliance": {},
-            "alerts": []
+            "alerts": [],
+            "sodium_actual": totals.get("sodium", 0),
+            "sodium_target": target.get("sodium_target", 0),
+            "fiber_actual": totals.get("fiber", 0),
+            "fiber_target": target.get("fiber_target", 0),
         }
         
         # Check each nutrient
@@ -115,24 +120,53 @@ class NutrisiCalculator:
                 "status": status
             }
         
+        # Add sodium and fiber status
+        sodium_actual = totals.get("sodium", 0)
+        sodium_target = target.get("sodium_target", 0)
+        fiber_actual = totals.get("fiber", 0)
+        fiber_target = target.get("fiber_target", 0)
+        
+        if sodium_target > 0:
+            sodium_status = "MEMENUHI" if sodium_actual <= sodium_target * 1.2 else "LEBIH" if sodium_actual > sodium_target * 1.2 else "MEMENUHI"
+            report["compliance"]["sodium"] = {
+                "actual": sodium_actual,
+                "target": sodium_target,
+                "status": sodium_status
+            }
+        
+        if fiber_target > 0:
+            fiber_status = "MEMENUHI" if fiber_actual >= fiber_target * 0.8 else "KURANG"
+            report["compliance"]["fiber"] = {
+                "actual": fiber_actual,
+                "target": fiber_target,
+                "status": fiber_status
+            }
+        
         return report
     
     def compliance_score(self, compliance_report):
         """
         Calculate overall compliance score (0-100%)
-        Based on nutrient compliance status
+        Based on nutrient compliance status (now includes sodium and fiber)
         """
-        nutrients = ["energy", "protein", "fat", "carbs", "vitC", "calcium"]
+        nutrients = ["energy", "protein", "fat", "carbs", "sodium", "fiber", "vitC", "calcium"]
         compliance = compliance_report.get("compliance", {})
         
         perfect_nutrients = 0
+        total_nutrients = 0
         for nutrient in nutrients:
-            status = compliance.get(nutrient, {}).get("status")
-            if status == "MEMENUHI":
-                perfect_nutrients += 1
+            if nutrient in compliance:
+                total_nutrients += 1
+                status = compliance.get(nutrient, {}).get("status")
+                if status == "MEMENUHI":
+                    perfect_nutrients += 1
+        
+        # If no sodium/fiber tracked, use 6 nutrients, else use 8
+        if total_nutrients == 0:
+            total_nutrients = 6  # Fallback to original count
         
         # 0-100% based on how many nutrients meet target
-        score = round((perfect_nutrients / len(nutrients)) * 100, 1)
+        score = round((perfect_nutrients / total_nutrients) * 100, 1) if total_nutrients > 0 else 0
         return score
     
     def laporan_nutrisi(self, kelompok_umur, ingredients):

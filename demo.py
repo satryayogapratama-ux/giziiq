@@ -132,8 +132,13 @@ def demo_akg_validation(all_menus):
         print(f"  Nutrient Compliance Details:")
         for nutrient, detail in report["compliance_details"].items():
             status_symbol = "✓" if detail["status"] == "MEMENUHI" else "✗"
-            print(f"    {status_symbol} {nutrient:10} {detail['actual']:7.1f} "
-                  f"(target {detail['target_min']:6.1f}-{detail['target_max']:6.1f}) {detail['status']}")
+            # Handle both old format (target_min/max) and new format (target for sodium/fiber)
+            if "target_min" in detail:
+                print(f"    {status_symbol} {nutrient:10} {detail['actual']:7.1f} "
+                      f"(target {detail['target_min']:6.1f}-{detail['target_max']:6.1f}) {detail['status']}")
+            else:
+                print(f"    {status_symbol} {nutrient:10} {detail['actual']:7.1f} "
+                      f"(target {detail['target']:6.1f}) {detail['status']}")
         
         print(f"\n  Recommendations:")
         for rec in report["recommendations"][:3]:

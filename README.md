@@ -6,6 +6,8 @@ AI-powered nutrition planning for Indonesia's MBG program - automated menu gener
 
 GiziIQ is the first comprehensive nutrition planning system designed specifically for Indonesia's Makan Bergizi Gratis (MBG) program, supporting President Prabowo Subianto's commitment to ending malnutrition.
 
+Dikembangkan berdasarkan workflow nyata Ahli Gizi MBG di lapangan (Kab. Blitar, Jawa Timur).
+
 **Program Scale:**
 - Budget: Rp 339 trillion
 - Beneficiaries: 82 million (children, students, pregnant/nursing mothers)
@@ -40,14 +42,16 @@ GiziIQ provides an all-in-one platform that:
 ### Core Modules
 
 **TKPI Database (Tabel Komposisi Pangan Indonesia)**
-- 50+ local Indonesian foods embedded in code
+- 60+ local Indonesian foods embedded in code
 - Accurate nutritional data per 100g (Kemenkes 2017 standard)
+- Nutrients: Energi, Protein, Lemak, Karbohidrat, Natrium, Serat, Vitamin C, Kalsium
 - Categories: carbohydrates, proteins, vegetables, fruits, dairy
 - Real food prices (market reference 2024)
 
 **AKG Standards (Angka Kecukupan Gizi)**
 - Age-specific nutrition requirements (Permenkes 28/2019)
-- Groups: PAUD/TK, SD class 1-3, SD class 4-6, SMP, SMA
+- Groups: PAUD/TK, SD class 1-3, SD class 4-6, SMP, SMA, TENDIK (Teachers/Educators)
+- Nutrients tracked: Energi, Protein, Lemak, Karbohidrat, Natrium, Serat
 - Special tracking: Pregnant women (trimester-based), nursing mothers (baby age-based)
 
 **AI Menu Generator**
@@ -309,23 +313,27 @@ Expected output includes:
 
 ## AKG Standards Reference (Permenkes 28/2019)
 
-| Group | Age | Energy (kcal) | Protein (g) | Lunch Target (35%) |
-|-------|-----|---------------|-------------|--------------------|
-| PAUD/TK | 2-5 years | 1,400 | 23 | 490 kcal, 8g |
-| SD Class 1-3 | 6-8 years | 1,500 | 25 | 525 kcal, 9g |
-| SD Class 4-6 | 9-11 years | 1,900 | 40 | 665 kcal, 14g |
-| SMP | 12-14 years | 2,100 | 50 | 735 kcal, 18g |
-| SMA | 15-17 years | 2,350 | 55 | 823 kcal, 19g |
-| Ibu Hamil | Adult | 2,250 | 60 | 788 kcal, 21g |
-| Ibu Menyusui | Adult | 2,450 | 68 | 858 kcal, 24g |
+| Group | Age | Energy (kcal) | Protein (g) | Natrium (mg) | Serat (g) | Lunch Target (35%) |
+|-------|-----|---------------|-------------|--------------|-----------|---------------------|
+| PAUD/TK | 2-5 years | 1,400 | 23 | 650 | 13 | 490 kcal, 8g, 225mg, 2.5g |
+| SD Class 1-3 | 6-8 years | 1,500 | 25 | 900 | 14 | 525 kcal, 9g, 300mg, 3.0g |
+| SD Class 4-6 | 9-11 years | 1,900 | 40 | 1,200 | 16 | 665 kcal, 14g, 405mg, 2.4g |
+| SMP | 12-14 years | 2,100 | 50 | 1,300 | 18 | 735 kcal, 18g, 450mg, 3.9g |
+| SMA | 15-17 years | 2,350 | 55 | 1,400 | 20 | 823 kcal, 19g, 495mg, 3.9g |
+| TENDIK | Teachers | 2,100 | 56 | 1,300 | 18 | 630 kcal, 17g, 450mg, 3.9g* |
+| Ibu Hamil | Adult | 2,250 | 60 | 1,400 | 18 | 788 kcal, 21g, 495mg, — |
+| Ibu Menyusui | Adult | 2,450 | 68 | 1,400 | 20 | 858 kcal, 24g, 495mg, — |
+
+*TENDIK uses 30% target for lunch instead of 35%
 
 ## TKPI Database
 
 All nutrition data is embedded as Python dictionaries, based on:
 - Source: Kemenkes RI, Direktorat Gizi, TKPI 2017
-- 50+ local Indonesian foods
+- 60+ local Indonesian foods (including MBG-specific variants from Kab. Blitar data)
 - Per 100g basis
-- Includes: energy, protein, fat, carbs, fiber, vitamin C, calcium
+- Includes: energy, protein, fat, carbs, sodium, fiber, vitamin C, calcium
+- New additions: duck egg, quail egg, salted duck egg, shrimp, squid, milkfish, beef slice, edamame, red beans, pea pods
 - Real market prices (Indonesia, 2024 reference)
 
 No external database required - works offline.
