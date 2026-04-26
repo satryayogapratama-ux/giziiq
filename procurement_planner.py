@@ -5,6 +5,7 @@ Output: detailed shopping list with costs
 """
 
 from tkpi_database import TKPIDatabase
+from price_fetcher import get_prices, get_cache_info
 
 
 class ProcurementPlanner:
@@ -18,6 +19,11 @@ class ProcurementPlanner:
     
     def __init__(self):
         self.tkpi = TKPIDatabase()
+        # Auto-fetch harga terkini dari Badan Pangan Nasional
+        self._live_prices = get_prices()
+        cache_info = get_cache_info()
+        print(f"[ProcurementPlanner] Harga: {cache_info['items']} komoditas | "
+              f"Update: {cache_info.get('cached_date', 'sekarang')}")
     
     def plan_procurement(self, menu_plan, beneficiary_groups):
         """
@@ -65,7 +71,13 @@ class ProcurementPlanner:
                         continue
                     
                     # Calculate cost
-                    price_per_kg = food.get("price_per_kg", 0)
+                    # Ambil harga live, fallback ke harga di data food
+                    bahan_key = food_name.lower().replace(" ", "_")
+                    price_per_kg = (
+                        self._live_prices.get(bahan_key)
+                        or self._live_prices.get(food_name)
+                        or food.get("price_per_kg", 15000)
+                    )
                     total_kg = total_gram / 1000
                     item_cost = total_kg * price_per_kg
                     
