@@ -1,5 +1,9 @@
 # GiziIQ
 
+> **Status: Open for Funding** — Spec complete, architecture designed, ML pipeline built. Ready to deploy when funded. [Contact →](mailto:satryayogapratama@gmail.com)
+
+![Status](https://img.shields.io/badge/Status-Open%20for%20Funding-blue.svg)
+
 AI-powered nutrition planning for Indonesia's MBG program - automated menu generation, AKG compliance validation, and procurement planning.
 
 ## Overview
